@@ -38,4 +38,8 @@ public class Grille {
 
         return sujet;
     }
+
+    public Case getCase(int col, int lig) {
+        return this.tabCases[col][lig];
+    }
 }

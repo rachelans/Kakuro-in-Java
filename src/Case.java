@@ -42,23 +42,27 @@ public class Case {
         return type;
     }
 
-    public int getChiffre() {
+    public boolean isType(Type x) {
+        if (this.getType() == x) return true;
+        return false;
+    }
+
+    public Integer getChiffre() {
         return chiffre;
     }
 
-    public int getSommeCol() {
+    public Integer getSommeCol() {
         return sommeCol;
     } 
     
-    public int getSommeLig() {
+    public Integer getSommeLig() {
         return sommeLig;
-    }    
+    }
 
     public void setChiffre(int chiffre) throws IllegalArgumentException {
         if (this.type != Type.INPUT) {
-            throw new IllegalArgumentException("Mauvais type => type attendu : INPUT");
+            throw new IllegalArgumentException("Mauvais type de Case => type attendu : INPUT");
         }
         this.chiffre = chiffre;
     }
-    
 }
