@@ -2,10 +2,14 @@ public class Grille {
 
     //Atributs
     private Case[][] tabCases;
+    private int lig = 0;
+    private int col = 0;
 
     //Constructeurs
     public Grille (int lig, int col) {
         tabCases = new Case[lig][col];
+        this.lig = lig;
+        this.col = col;
     }
 
     //Méthodes
@@ -39,7 +43,15 @@ public class Grille {
         return sujet;
     }
 
-    public Case getCase(int col, int lig) {
-        return this.tabCases[col][lig];
+    public Case getCase(int lig, int col) {
+        return this.tabCases[lig][col];
+    }
+
+    public int getLig() {
+        return lig;
+    }
+
+    public int getCol() {
+        return col;
     }
 }

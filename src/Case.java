@@ -59,7 +59,7 @@ public class Case {
         return sommeLig;
     }
 
-    public void setChiffre(int chiffre) throws IllegalArgumentException {
+    public void setChiffre(Integer chiffre) throws IllegalArgumentException {
         if (this.type != Type.INPUT) {
             throw new IllegalArgumentException("Mauvais type de Case => type attendu : INPUT");
         }

@@ -47,7 +47,10 @@ public class Main {
                         final int posy = j;
                         input.addActionListener(new ActionListener() {
                             public void actionPerformed(ActionEvent e) {
-                                sujet.getCase(posx, posy).setChiffre(Integer.parseInt(input.getText()));
+                                if (input.getText() == "") sujet.getCase(posx, posy).setChiffre(null);
+                                else {
+                                    sujet.getCase(posx, posy).setChiffre(Integer.parseInt(input.getText()));
+                                }
                                 System.out.println(input.getText());
                             }
                         });
