@@ -14,16 +14,13 @@ public class Solveur {
             }
         }
         if (count == 0 && verifGrille(g)) {
-            System.out.println("J'ai fini !");
             for (int i = 0; i < lig; i++) {
                 for (int j = 0; j < col; j++) {
                     if ( (g.getCase(i, j).getType() == Case.Type.INPUT)) {
-                        int ecrire = g.getCase(i, j).getChiffre();
-                        System.out.println(ecrire);
+                        System.out.println("Valeur de la case " + i + "," + j + " : " + g.getCase(i, j).getChiffre());
                     }
                 }
-            }
-          
+            }  
         }
         else if (count != 0) {
             int i = 0;
@@ -35,16 +32,17 @@ public class Solveur {
                 if (j == 4) {
                     i++;
                     j = 0;
-                }
-                
+                }  
             }
             Case amodif = g.getCase(i, j);
             int[] valeurs = {1, 2, 3, 4, 5, 6, 7, 8, 9};  
             for (int k = 0; k < 9; k++) {
                 amodif.setChiffre(valeurs[k]);
                 resoudGrille(g);
-            }       
-        }       
+            }
+            amodif = g.getCase(i, j);
+            amodif.setChiffre(null);
+        }
     }   
 
     public static boolean verifGrille (Grille g) {
